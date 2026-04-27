@@ -1,0 +1,53 @@
+{
+  "sampleRequests": {
+    "POST_CREATE_ORDER": {
+      "endpoint": "http://localhost:5000/api/orders",
+      "method": "POST",
+      "body": {
+        "customerName": "Rahul Sharma",
+        "phoneNumber": "+91-9876543210",
+        "garments": [
+          { "garmentType": "Shirt", "quantity": 3 },
+          { "garmentType": "Pants", "quantity": 2 },
+          { "garmentType": "Jacket", "quantity": 1 }
+        ]
+      }
+    },
+    "PATCH_UPDATE_STATUS": {
+      "endpoint": "http://localhost:5000/api/orders/ORD-ABC-1234/status",
+      "method": "PATCH",
+      "body": {
+        "status": "PROCESSING"
+      }
+    }
+  },
+  "sampleResponses": {
+    "POST_CREATE_ORDER_SUCCESS": {
+      "message": "Order created successfully",
+      "order": {
+        "id": "ORD-RTY-4091",
+        "customerName": "Rahul Sharma",
+        "phoneNumber": "+91-9876543210",
+        "garments": [
+          { "garmentType": "Shirt", "quantity": 3 },
+          { "garmentType": "Pants", "quantity": 2 },
+          { "garmentType": "Jacket", "quantity": 1 }
+        ],
+        "totalBill": 470,
+        "status": "RECEIVED",
+        "estimatedDeliveryDate": "2026-05-01T12:00:00.000Z",
+        "createdAt": "2026-04-28T12:00:00.000Z"
+      }
+    },
+    "GET_DASHBOARD_SUCCESS": {
+      "totalOrders": 1,
+      "totalRevenue": 470,
+      "statusCounts": {
+        "RECEIVED": 1,
+        "PROCESSING": 0,
+        "READY": 0,
+        "DELIVERED": 0
+      }
+    }
+  }
+}

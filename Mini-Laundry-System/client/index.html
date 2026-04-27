@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Laundry Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-container" class="login-container">
+        <div class="glass-card login-card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2>🫧 Wash & Fold</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Sign in to admin dashboard</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required placeholder="Username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary" id="auth-submit-btn" style="width: 100%; margin-top: 1rem;">Login</button>
+                <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+                    <a href="#" id="auth-toggle-link" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Need an account? Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🫧 Wash & Fold</h2>
+            </div>
+            <nav>
+                <a href="#" class="nav-item active" data-target="dashboard-view">Dashboard</a>
+                <a href="#" class="nav-item" data-target="create-order-view">Create Order</a>
+                <a href="#" class="nav-item" data-target="orders-view">Manage Orders</a>
+                <a href="#" class="nav-item" id="btn-logout" style="margin-top: auto; color: var(--danger);">🚪
+                    Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <header class="view-header">
+                    <h1>Overview</h1>
+                    <p>Track your laundry business performance.</p>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <p id="dash-total-orders" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="dash-total-revenue" class="stat-value">₹0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Work</h3>
+                        <p id="dash-pending-work" class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="status-summary">
+                    <h2>Orders by Status</h2>
+                    <div class="status-bars" id="dash-status-bars">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Create Order View -->
+            <section id="create-order-view" class="view">
+                <header class="view-header">
+                    <h1>New Order</h1>
+                    <p>Register a new customer drop-off.</p>
+                </header>
+
+                <div class="form-container glass-card">
+                    <form id="create-order-form">
+                        <div class="form-group">
+                            <label for="customerName">Customer Name</label>
+                            <input type="text" id="customerName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="text" id="phoneNumber" required placeholder="+91 9876543210">
+                        </div>
+
+                        <div class="garments-section">
+                            <h3>Garments</h3>
+                            <div id="garment-list">
+                                <div class="garment-row">
+                                    <select class="garment-type">
+                                        <option value="Shirt">Shirt - ₹50</option>
+                                        <option value="Pants">Pants - ₹60</option>
+                                        <option value="Saree">Saree - ₹150</option>
+                                        <option value="Jacket">Jacket - ₹200</option>
+                                        <option value="Suit">Suit - ₹300</option>
+                                    </select>
+                                    <input type="number" class="garment-qty" min="1" value="1" placeholder="Qty">
+                                    <button type="button" class="btn-remove-garment">✕</button>
+                                </div>
+                            </div>
+                            <button type="button" id="btn-add-garment" class="btn-secondary">+ Add Item</button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Create Order</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Manage Orders View -->
+            <section id="orders-view" class="view">
+                <header class="view-header">
+                    <h1>Manage Orders</h1>
+                    <p>View and update current orders.</p>
+                </header>
+
+                <div class="filters glass-card">
+                    <input type="text" id="filter-name" placeholder="Search by name...">
+                    <select id="filter-status">
+                        <option value="">All Statuses</option>
+                        <option value="RECEIVED">Received</option>
+                        <option value="PROCESSING">Processing</option>
+                        <option value="READY">Ready</option>
+                        <option value="DELIVERED">Delivered</option>
+                    </select>
+                    <button id="btn-apply-filters" class="btn-secondary">Filter</button>
+                </div>
+
+                <div class="orders-table-container glass-card">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total Bill</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
